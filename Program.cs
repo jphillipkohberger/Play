@@ -1157,6 +1157,40 @@ class Result
         return 0;
     }
 
+    public static int[] InvertArray(int[] values)
+    {
+        // Write your code here.
+        Console.WriteLine("INVERTING ARRAY 1 \n\n\n\n\n");
+
+        int[] invertedValues = values.Select(n => n * -1).ToArray();
+
+        Console.WriteLine(invertedValues);
+
+        return invertedValues;
+    }
+
+    public static int[] InvertArrayX(int[] values)
+    {
+        // Write your code here.
+        Console.WriteLine("INVERTING ARRAY 2 \n\n\n\n\n");
+
+        int[] invertedValues = new int[values.Length];
+
+        for (int i = 0; i < values.Length; i++)
+        {
+            invertedValues[i] = values[i] * -1;
+        }
+
+        return invertedValues;
+    }
+
+    public static object GetLastItem(object[] arr)
+    {
+        object item2 = arr[arr.Length - 1];
+
+        return item2;
+    }
+
     public static int Main(string[] args)
     {
         /**
@@ -1167,10 +1201,17 @@ class Result
          * 
          */
 
+        Console.WriteLine(Result.GetLastItem([1, 2, 3]));
+
+        Console.WriteLine(Result.GetLastItem(["cat", "dog", "duck"]));
+
+        Console.WriteLine(Result.GetLastItem([true, false, true]));
 
 
-    // new 2 dimensional array
-    List<List<int>> a = new List<List<int>>();
+        int[] inverted = Result.InvertArrayX(new[] { 1,2,3,4,5 });
+
+        // new 2 dimensional array
+        List<List<int>> a = new List<List<int>>();
 
         // input
         a = [
