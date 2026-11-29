@@ -1186,9 +1186,54 @@ class Result
 
     public static object GetLastItem(object[] arr)
     {
-        object item2 = arr[arr.Length - 1];
+        object objEle = arr.Last();
+        return objEle;
+    }
 
-        return item2;
+    public static string GiveMeSomething(string a)
+    {
+      return "";
+    }
+
+    public static int TrimmedAverage(int[] numbers)
+    {
+        int maxValue = numbers[0];
+        int minValue = numbers[0];
+        //Array.Sort(numbers);
+        for (int i = 0; i < numbers.Length; i++)
+        {
+            if (numbers[i] > maxValue)
+            {
+                maxValue = numbers[i];
+            }
+            if (numbers[i] < minValue)
+            {
+                minValue = numbers[i];
+            }
+        }
+
+        bool maxFound = false, minFound = false;
+        List<double> ret = [];
+        int min, max;
+        for(int j = 0; j < numbers.Length; j++ )
+        {
+            if (numbers[j] == maxValue && maxFound == false)
+            {
+                //ret.Add(numbers[j]);
+                maxFound = true;
+                continue;
+            }
+            if (numbers[j] == minValue && minFound == false)
+            {
+                //ret.Add(numbers[j]);
+                minFound = true;
+                continue;
+            }
+            ret.Add(numbers[j]);
+        }
+
+        int avg = (int)Math.Round(ret.Average());
+        return avg;
     }
 
     public static int Main(string[] args)
@@ -1205,7 +1250,10 @@ class Result
 
         Console.WriteLine(Result.GetLastItem(["cat", "dog", "duck"]));
 
-        Console.WriteLine(Result.GetLastItem([true, false, true]));
+        Console.WriteLine("Trimmed Average");
+        Console.WriteLine(Result.TrimmedAverage(new[] { 4, 5, 7, 100, 100 })); 
+
+        //Console.WriteLine(Result.TrimmedAverage([true, false, true])); 
 
 
         int[] inverted = Result.InvertArrayX(new[] { 1,2,3,4,5 });
