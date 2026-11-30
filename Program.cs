@@ -1236,6 +1236,32 @@ class Result
         return avg;
     }
 
+    public static string Mumbling(string text)
+    {
+        // Write your code here.
+        string buffer = "";
+        
+        for (int i = 0; i < text.Length; i++)
+        {
+            char letter = text[i];
+            string singleLetter = letter.ToString();
+            if(i == 0)
+            {
+                buffer += singleLetter.ToUpper();
+            } 
+            else
+            {
+                buffer += singleLetter.ToLower();
+            }
+            for(int j = 0; j < i; j++)
+            {
+                buffer += singleLetter.ToLower();
+            }
+            buffer += "-";
+        }
+        return buffer;
+    }
+
     public static int Main(string[] args)
     {
         /**
@@ -1245,7 +1271,8 @@ class Result
          * 
          * 
          */
-
+        Console.WriteLine("\n\n\n\nMumbling!!!!!!");
+        Console.WriteLine(Result.Mumbling("MubAshIr"));
         Console.WriteLine(Result.GetLastItem([1, 2, 3]));
 
         Console.WriteLine(Result.GetLastItem(["cat", "dog", "duck"]));
