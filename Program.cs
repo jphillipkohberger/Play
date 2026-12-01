@@ -1249,15 +1249,18 @@ class Result
             {
                 buffer += singleLetter.ToUpper();
             } 
-            else
+            else 
             {
-                buffer += singleLetter.ToLower();
+                buffer += singleLetter.ToUpper();
             }
             for(int j = 0; j < i; j++)
             {
                 buffer += singleLetter.ToLower();
             }
-            buffer += "-";
+            if(i != text.Length - 1)
+            {
+                buffer += "-";
+            }
         }
         return buffer;
     }
@@ -1273,6 +1276,8 @@ class Result
          */
         Console.WriteLine("\n\n\n\nMumbling!!!!!!");
         Console.WriteLine(Result.Mumbling("MubAshIr"));
+        Console.WriteLine(Result.Mumbling("maTT"));
+        Console.WriteLine(Result.Mumbling("EdaBit"));
         Console.WriteLine(Result.GetLastItem([1, 2, 3]));
 
         Console.WriteLine(Result.GetLastItem(["cat", "dog", "duck"]));
