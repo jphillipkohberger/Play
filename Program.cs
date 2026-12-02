@@ -7,8 +7,10 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography.X509Certificates;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Xml.Linq;
+using static System.Net.Mime.MediaTypeNames;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
 
@@ -1238,7 +1240,6 @@ class Result
 
     public static string Mumbling(string text)
     {
-        // Write your code here.
         string buffer = "";
         
         for (int i = 0; i < text.Length; i++)
@@ -1265,6 +1266,51 @@ class Result
         return buffer;
     }
 
+    public static int CountDigits(int n, int d)
+    {
+
+
+        Console.WriteLine("\nCounting Digits Function::::\n");
+        Console.WriteLine("Squared Ints");
+        decimal[] squaredInts = new decimal[n];
+        for(int i = 0;i < n;i++)
+        {
+            squaredInts[i] = i * i;
+        }
+
+
+
+        Console.WriteLine("\nPrinting Squared Ints::::\n");
+        string squaredIntsString = "";
+        for (int m = 0;m < squaredInts.Length;m++)
+        {
+            squaredIntsString += squaredInts[m];
+        }
+        Console.WriteLine(squaredIntsString);
+
+
+
+        Console.WriteLine("\nCounting Digits in Decimals\n");
+        int count = 0;
+        int[] digitCounts = new int[n];
+        string buffer = "";
+        for(int j = 0;j < n;j++)
+        {
+            for(int k = 0;k < squaredInts.Length;k++)
+            {
+                buffer = squaredInts[k].ToString();
+                if (j == squaredInts[k])
+                {
+                    count++;
+                }
+            }
+            digitCounts[j] = count;
+            count = 0;
+        }
+
+        return 0;
+    }
+
     public static int Main(string[] args)
     {
         /**
@@ -1278,6 +1324,10 @@ class Result
         Console.WriteLine(Result.Mumbling("MubAshIr"));
         Console.WriteLine(Result.Mumbling("maTT"));
         Console.WriteLine(Result.Mumbling("EdaBit"));
+        Console.WriteLine(Result.CountDigits(10, 1));
+        //Console.WriteLine(Result.CountDigits(25, 2));
+
+
         Console.WriteLine(Result.GetLastItem([1, 2, 3]));
 
         Console.WriteLine(Result.GetLastItem(["cat", "dog", "duck"]));
