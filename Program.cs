@@ -1268,47 +1268,50 @@ class Result
 
     public static int CountDigits(int n, int d)
     {
+        string buffer = "";
+        int c = 0,count = 0;
+        for (int i = 0; i <= n; i++)
+        {
+            //convert to string for scan
+            buffer += (i * i).ToString();
+        }
 
+        c = buffer.AsSpan().Count(d.ToString());
+
+        return c;
+    }
+
+    public static int CountDigitsX(int n, int d)
+    {
 
         Console.WriteLine("\nCounting Digits Function::::\n");
         Console.WriteLine("Squared Ints");
-        decimal[] squaredInts = new decimal[n];
-        for(int i = 0;i < n;i++)
-        {
-            squaredInts[i] = i * i;
-        }
-
-
-
-        Console.WriteLine("\nPrinting Squared Ints::::\n");
-        string squaredIntsString = "";
-        for (int m = 0;m < squaredInts.Length;m++)
-        {
-            squaredIntsString += squaredInts[m];
-        }
-        Console.WriteLine(squaredIntsString);
-
-
-
+        decimal[] squaredInts = new decimal[n+1];
         Console.WriteLine("\nCounting Digits in Decimals\n");
         int count = 0;
         int[] digitCounts = new int[n];
         string buffer = "";
         for(int j = 0;j < n;j++)
         {
-            for(int k = 0;k < squaredInts.Length;k++)
+            squaredInts[j] = j * j;
+
+            for (int k = 0;k < squaredInts.Length;k++)
             {
                 buffer = squaredInts[k].ToString();
-                if (j == squaredInts[k])
-                {
-                    count++;
-                }
+                int c = buffer.AsSpan().Count(j.ToString());
+                if (c > 0) count++;
             }
             digitCounts[j] = count;
             count = 0;
         }
 
-        return 0;
+        int totalDigitCounts = 0;
+        for (int x = 0; x < digitCounts.Length; x++) 
+        {
+            totalDigitCounts += digitCounts[x];
+        }
+
+        return totalDigitCounts;
     }
 
     public static int Main(string[] args)
@@ -1481,3 +1484,24 @@ class Result
 }
 
 
+//What's wrong
+//The repeated string growth in your squaredIntsString loop is a likely cause of the timeout.
+
+//Why it fails
+//C# strings are immutable, so each += creates and copies a larger string; combining and printing every square this way does a lot of unnecessary work.
+
+//Try next
+//Skip building the combined string and process each square as you visit it: inspect its digits, compare each digit with d,
+//and increment the total when they match.
+
+
+//What changed
+//You removed the repeated string-building step, but the timeout remains because the counting loop still repeats once for every value of n.
+
+//Why it fails
+//The outer loop scans every j from 0 to n - 1, and for each one it scans every square; this creates roughly quadratic work and
+//counts digits other than the requested d.
+
+//Try next
+//Use the requested digit d directly while examining each square, and make sure your count increases for each matching
+//occurrence rather than only once per square.
