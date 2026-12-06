@@ -1314,6 +1314,160 @@ class Result
         return totalDigitCounts;
     }
 
+    public static bool IsNarcissistic(int number)
+    {
+        // Write your code here.
+        Console.WriteLine("Is Narcissistic Method");
+
+        string str = number.ToString();
+        string[] digits = new string[str.Length];
+        double[] digitsExped = new double[digits.Length];
+
+        for (int i = 0; i < str.Length; i++)
+        {
+            digits[i] = str[i].ToString();
+        }
+
+        for (int j = 0; j < digits.Length; j++)
+        {
+            if(int.TryParse(digits[j], out int result))
+            {
+                digitsExped[j] = Math.Pow(result,digits.Length);
+            }
+            
+        }
+
+        double sum = 0;
+        for (int k = 0; k < digitsExped.Length; k++)
+        {
+            sum += digitsExped[k];
+        }
+
+        return sum == number;
+    }
+
+    public static string Edaabit(int n)
+    {
+        if (n < 0) return "";
+        string a = "";
+        for(int i = 0;i < n;i++)
+        {
+            a += "a";
+        }
+        return "Ed" + a + "bit";
+    }
+
+    public static double ArraySum(int[] numbers)
+    {
+        Console.WriteLine("ArraySum");
+
+        double[] numbersTransformed = new double[numbers.Length];
+        int total = 0;
+        for (int i = 0; i < numbers.Length;i++)
+        {
+            // negative
+            if (numbers[i] < 0) numbersTransformed[i] = 0;
+
+            //even
+            if (numbers[i] % 2 == 0) numbersTransformed[i] = System.Math.Pow(numbers[i], 2);
+
+            //odd
+            if (numbers[i] % 2 != 0) numbersTransformed[i] = System.Math.Sqrt(numbers[i]);
+        }
+
+        return System.Math.Round(numbersTransformed.Sum(),2);
+    }
+
+    /* 
+        syllable_count = 0
+        vowels = 'aeiouy'
+        if word[0] in vowels:
+            syllable_count += 1
+        for index in range(1, len(word)):
+            if word[index] in vowels and word[index - 1] not in vowels:
+                syllable_count += 1
+        if word.endswith('e'):
+            syllable_count -= 1
+        if word.endswith('le') and len(word) > 2 and word[-3] not in vowels:
+            syllable_count += 1
+        if syllable_count == 0:
+            syllable_count += 1 
+    */
+
+    public static int NumberSyllables(string word)
+    {
+        int count = 0;
+
+        for (int i = 0; i < word.Length; i++) 
+        {
+            if (word[i].ToString() == "-")
+            {
+                count++;
+            }
+        }
+        return count + 1;
+    }
+
+    public static bool HasKey<TValue>(IReadOnlyDictionary<string, TValue> dictionary, string key)
+    {
+        return dictionary.ContainsKey(key);
+    }
+
+    public static int[] UniquePositive(int[] numbers)
+    {
+        // Write your code here.
+        List<int> result = new List<int>();
+        for (int i = 0; i < numbers.Length; i++) 
+        {
+            if (numbers[i] > 0)
+            {
+                result.Add(numbers[i]);
+            }
+        }
+
+        return result.Distinct().ToArray();
+    }
+
+    public static int CubesSum(int[] nums_arr)
+    {
+        int[] nums_cubed_arr = nums_arr.Select((num) => {
+            double cubed = Math.Pow(num, 3);
+            return (int)cubed;
+        }).ToArray();
+
+        return nums_cubed_arr.Sum();
+    }
+
+    public static int[][] PyramidLists(int n)
+    {
+        int[][] ints = new int[n + 1][];
+        for (int i = 1; i <= n; i++)
+        {
+            int[] row = new int[i + 1];
+            for (int j = 1; j <= i; j++)
+            {
+                row[j] = i;
+            }
+            ints[i] = row;
+        }
+
+        for(int i = 0; i <= n;i++) 
+        {
+            if (ints[i] != null)
+            {
+                List<int> list = ints[i].ToList();
+                list.RemoveAt(0);
+                ints[i] = list.ToArray();
+            }
+        }
+
+        List<int[]> list_parent = ints.ToList();
+        list_parent.RemoveAt(0);
+        ints = list_parent.ToArray();
+
+        return ints;
+    }
+
     public static int Main(string[] args)
     {
         /**
@@ -1323,12 +1477,20 @@ class Result
          * 
          * 
          */
-        Console.WriteLine("\n\n\n\nMumbling!!!!!!");
+    Console.WriteLine("\n\n\n\nMumbling!!!!!!");
         Console.WriteLine(Result.Mumbling("MubAshIr"));
         Console.WriteLine(Result.Mumbling("maTT"));
         Console.WriteLine(Result.Mumbling("EdaBit"));
         Console.WriteLine(Result.CountDigits(10, 1));
-        //Console.WriteLine(Result.CountDigits(25, 2));
+        Console.WriteLine(Result.IsNarcissistic(153)); 
+        Console.WriteLine(Result.Edaabit(3));
+        Console.WriteLine(Result.ArraySum([1, 31, 3, 11, 0]));
+        Console.WriteLine(Result.UniquePositive([-1, 31, 31, 3, 11, 0]));
+        Console.WriteLine("\n\nCubesSum");
+        Console.WriteLine(Result.CubesSum([1,5,9]));
+        Console.WriteLine(Result.PyramidLists(3));
+
+        Console.WriteLine(Result.HasKey(new Dictionary<string, int> { ["a"] = 44 }, "d"));// ➞ false
 
 
         Console.WriteLine(Result.GetLastItem([1, 2, 3]));
