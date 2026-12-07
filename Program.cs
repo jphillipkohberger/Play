@@ -1468,6 +1468,54 @@ class Result
         return ints;
     }
 
+    public static int SumFoundIndexes(int[] numbers, int target)
+    {
+        int sum = 0;
+        for (int i = 0; i < numbers.Length; i++)
+        {
+            if (target == numbers[i])
+            {
+                sum += i;
+            }
+        }
+        return sum;
+    }
+
+    public static int JourneyDistance(int cost)
+    {
+        if (cost == 3)
+        {
+            return 1;
+        }
+        int count = 0;
+
+        //add 1 to count for first 3
+        count++;
+
+        //remove 3 from cost for first 3
+        cost = cost - 3;
+
+        //divide remainder by 2
+        count += cost / 2;
+
+        //return result
+        return count;
+    }
+
+    public static int SumFive(int[] numbers)
+    {
+        return numbers.ToList().Select((int number) => { return number > 5 ? number : 0; }).Sum();
+    }
+
+    public static string FromCString(char[] characters)
+    {
+        // Write your code here.
+        return string.Join("", characters.ToList().Select((char character) => { 
+            //must match return type of parent which is char
+            return character.ToString() != "\0" ? character : char.Parse(" "); 
+        }));
+    }
+
     public static int Main(string[] args)
     {
         /**
@@ -1489,9 +1537,24 @@ class Result
         Console.WriteLine("\n\nCubesSum");
         Console.WriteLine(Result.CubesSum([1,5,9]));
         Console.WriteLine(Result.PyramidLists(3));
-
+        Console.WriteLine("Result.SumFoundIndexes");
+        Console.WriteLine(Result.SumFoundIndexes([0, 3, 3, 0, 0, 3],3));
         Console.WriteLine(Result.HasKey(new Dictionary<string, int> { ["a"] = 44 }, "d"));// ➞ false
-
+        Console.WriteLine("Result.JourneyDistance");
+        Console.WriteLine(Result.JourneyDistance(3));
+        Console.WriteLine(Result.JourneyDistance(9));
+        Console.WriteLine(Result.JourneyDistance(5));
+        Console.WriteLine("Result.JourneyDistance");
+        Console.WriteLine("Result.SumFive");
+        Console.WriteLine(Result.SumFive(new[] { 1, 5, 20, 30, 4, 9, 18 }));
+        Console.WriteLine(Result.SumFive(new[] { 1, 2, 3, 4 }));
+        Console.WriteLine(Result.SumFive(new[] { 10, 12, 28, 47, 55, 100 }));
+        Console.WriteLine("Result.SumFive");
+        Console.WriteLine("Result.FromCString");
+        Console.WriteLine(Result.FromCString(new[] { 'H', 'i', '!', '\0' }));
+        Console.WriteLine(Result.FromCString(new[] { 'H', 'e', 'l', 'l', 'o', '!', '\0' }));
+        Console.WriteLine(Result.FromCString(new[] { 'J', 'A', 'V', 'a', '\0' }));
+        Console.WriteLine("Result.FromCString");
 
         Console.WriteLine(Result.GetLastItem([1, 2, 3]));
 
