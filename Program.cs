@@ -1513,7 +1513,107 @@ class Result
         return string.Join("", characters.ToList().Select((char character) => { 
             //must match return type of parent which is char
             return character.ToString() != "\0" ? character : char.Parse(" "); 
-        }));
+        })).Trim();
+    }
+
+    public static int Calculate(int num1, int num2, string operation)
+    {
+        if (operation == "+")
+        {
+            return num1 + num2;
+        }
+        else
+        if (operation == "-")
+            {
+                return num1 - num2;
+            }
+            else
+        if (operation == "*")
+            {
+                return num1 * num2;
+            }
+            else
+        if (operation == "%")
+            {
+                return num1 % num2;
+            }
+            else
+        if (operation == "/")
+        {
+            return num1 / num2;
+        }
+        return 0;
+    }
+
+    public static int BinaryToDecimal(int[] bits)
+    {
+        // Write your code here.
+        return 0;
+    }
+
+    public static Dictionary<string, int> CheckSummary(string[] results)
+    {
+        //objects
+        string[] stages = new string[] { "fail", "pass", "skip" };
+        Dictionary<string, int> ret_result = new Dictionary<string, int>(StringComparer.Ordinal) { };
+
+        //for faster iterating
+        results = results.OrderBy((string stage) => { return stage; }).ToArray();
+
+        //work
+        int count = 1;
+        string check = "";
+        for (int i = 0; i < results.Length; i++) 
+        {
+            //if the current row + 1 for
+            //looking into the future for changes
+            // is one less than results count we
+            // bail out of this logic
+            if ((i + 1) < results.Length)
+            {
+                check = results[i + 1];
+            }
+
+            //this iteration value does not
+            //equal next iteration value,
+            if (results[i] != check || i == results.Length - 1)
+            {
+                ret_result.Add(results[i], count);
+                count = 0;
+            }
+            //save into ret_results
+            count++;
+            
+        }
+
+        //normalize the new object's keys
+        if (ret_result.ContainsKey("fail") == false)
+        {
+            ret_result.Add("fail", 0);
+        }
+        if (ret_result.ContainsKey("pass") == false)
+        {
+            ret_result.Add("pass", 0);
+        }
+        if (ret_result.ContainsKey("skip") == false)
+        {
+            ret_result.Add("skip", 0);
+        }
+
+        return ret_result;
+    }
+
+    public static bool MeetingFits(int[] available, int[] meeting)
+    {
+        int avail0 = available[0];
+        int avail1 = available[1];
+        int meeting0 = meeting[0];
+        int meeting1 = meeting[1];
+
+        //final //capacity             //throughput
+        //return//time avail           //scheduled time
+        return ((avail1 - avail0) >= (meeting1 - meeting0));
+
     }
 
     public static int Main(string[] args)
@@ -1525,7 +1625,7 @@ class Result
          * 
          * 
          */
-    Console.WriteLine("\n\n\n\nMumbling!!!!!!");
+        Console.WriteLine("\n\n\n\nMumbling!!!!!!");
         Console.WriteLine(Result.Mumbling("MubAshIr"));
         Console.WriteLine(Result.Mumbling("maTT"));
         Console.WriteLine(Result.Mumbling("EdaBit"));
@@ -1555,7 +1655,21 @@ class Result
         Console.WriteLine(Result.FromCString(new[] { 'H', 'e', 'l', 'l', 'o', '!', '\0' }));
         Console.WriteLine(Result.FromCString(new[] { 'J', 'A', 'V', 'a', '\0' }));
         Console.WriteLine("Result.FromCString");
-
+        Console.WriteLine("Result.BinaryToDecimal");
+        Result.BinaryToDecimal(new[] { 0, 0, 0, 1 });
+        Result.BinaryToDecimal(new[] { 0, 0, 1, 0 });
+        Result.BinaryToDecimal(new[] { 1, 1, 1, 1, 1, 0, 1, 1, 0, 1 });
+        Console.WriteLine("Result.BinaryToDecimal");
+        Console.WriteLine("Result.CheckSummary");
+        Result.CheckSummary(new string[] { "pass", "fail", "pass", "skip" });
+        Result.CheckSummary(new string[] { "pass", "pass" });
+        Result.CheckSummary(new string[] { });
+        Console.WriteLine("Result.CheckSummary");
+        Console.WriteLine("Result.MeetingFits");
+        Console.WriteLine(Result.MeetingFits(new int[] { 9, 12 }, new int[] { 10, 11 }));
+        Console.WriteLine(Result.MeetingFits(new int[] { 9, 12 }, new int[] { 8, 10 }));
+        Console.WriteLine(Result.MeetingFits(new int[] { 9, 12 }, new int[] { 9, 12 }));
+        Console.WriteLine("Result.MeetingFits");
         Console.WriteLine(Result.GetLastItem([1, 2, 3]));
 
         Console.WriteLine(Result.GetLastItem(["cat", "dog", "duck"]));
