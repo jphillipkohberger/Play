@@ -1616,6 +1616,21 @@ class Result
 
     }
 
+    public static int[] ArrayOperation(int x, int y, int n)
+    {
+        List<int> arr_op_result = new List<int>();
+        for (int i = x; i <= y; i++)
+        {
+            if (i % n == 0) arr_op_result.Add(i);
+        }
+        return arr_op_result.ToArray();
+    }
+
+    public static int SpotlightSum(int number)
+    {
+        return number * 9;
+    }
+
     public static int Main(string[] args)
     {
         /**
@@ -1670,6 +1685,14 @@ class Result
         Console.WriteLine(Result.MeetingFits(new int[] { 9, 12 }, new int[] { 8, 10 }));
         Console.WriteLine(Result.MeetingFits(new int[] { 9, 12 }, new int[] { 9, 12 }));
         Console.WriteLine("Result.MeetingFits");
+        Console.WriteLine("Result.ArrayOperation");
+        Console.WriteLine(Result.ArrayOperation(1, 10, 3));
+        Console.WriteLine(Result.ArrayOperation(7, 9, 2));
+        Console.WriteLine(Result.ArrayOperation(15, 20, 7));
+        Console.WriteLine("Result.ArrayOperation");
+
+
+
         Console.WriteLine(Result.GetLastItem([1, 2, 3]));
 
         Console.WriteLine(Result.GetLastItem(["cat", "dog", "duck"]));
