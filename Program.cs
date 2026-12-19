@@ -1631,6 +1631,22 @@ class Result
         return number * 9;
     }
 
+    public static bool Same(int[] first, int[] second)
+    {
+
+        return first.Distinct().ToArray().Length == second.Distinct().ToArray().Length;
+    }
+
+    public static string ReplaceVowels(string word)
+    {
+        string[] vowels = {"", "a", "e", "i", "o", "u" };
+        string[] wordArray = word.Select((val, idx) => {
+            int firstIndex = Array.IndexOf(vowels, val.ToString());
+            return (firstIndex > 0) ? (firstIndex).ToString() : val.ToString();
+        }).ToArray();
+        return string.Join("", wordArray);
+    }
+
     public static int Main(string[] args)
     {
         /**
@@ -1690,6 +1706,16 @@ class Result
         Console.WriteLine(Result.ArrayOperation(7, 9, 2));
         Console.WriteLine(Result.ArrayOperation(15, 20, 7));
         Console.WriteLine("Result.ArrayOperation");
+        Console.WriteLine("Result.Same");
+        int[] first = { 1, 3, 4, 4, 4 };
+        int[] second = { 2, 5, 7 };
+        Console.WriteLine(Result.Same(first,second));
+        Console.WriteLine("Result.Same");
+        Console.WriteLine("Result.ReplaceVowels");
+        Console.WriteLine(Result.ReplaceVowels("karachi"));
+        Console.WriteLine(Result.ReplaceVowels("chembur"));
+        Console.WriteLine(Result.ReplaceVowels("khandbari"));
+        Console.WriteLine("Result.ReplaceVowels");
 
 
 
