@@ -1647,6 +1647,52 @@ class Result
         return string.Join("", wordArray);
     }
 
+    public static int[] OccupiedByRow(int[][] rows)
+    {
+        // Write your code here.
+        List<int> counts = new List<int>();
+        rows.Select((inner) => {
+              counts.Add(inner.Sum());
+              return inner;
+          })
+          .ToArray();
+        return counts.ToArray();
+    }
+
+    //Console.WriteLine(Result.LongestSuccessRun(new string[] { "pass", "pass", "fail", "pass" }));
+    //Console.WriteLine(Result.LongestSuccessRun(new string[] { "fail", "fail" }));
+    //Console.WriteLine(Result.LongestSuccessRun(new string[] { "pass", "pass", "pass" }));
+
+    public static int LongestSuccessRun(string[] results)
+    {
+        if (results.Count() <= 0) return 0;
+        int runId = 1;
+        List<string> counts = new List<string>();
+
+        //iterate over each result
+        var re = results.Select((val, idx) =>
+        {
+            //accumulate
+            if (val == "pass" && idx > 0 && val == results[idx - 1])
+            {
+                runId++;
+            }
+            //new grouping
+            else
+            if ((idx == 0 || ((idx > 0 && val != results[idx - 1]))))
+            {
+                counts.Add(val.ToString() + ":" + runId.ToString());
+                runId = 1;
+                if (val == "fail") runId = 0;
+            }
+
+            Console.WriteLine(val + ":" + runId);
+            return runId;
+        }).ToArray();
+
+        return re.Max();
+    }
+
     public static int Main(string[] args)
     {
         /**
@@ -1716,7 +1762,11 @@ class Result
         Console.WriteLine(Result.ReplaceVowels("chembur"));
         Console.WriteLine(Result.ReplaceVowels("khandbari"));
         Console.WriteLine("Result.ReplaceVowels");
-
+        Console.WriteLine("Result.LongestSuccessRun");
+        Console.WriteLine(Result.LongestSuccessRun(new string[] { "pass", "pass", "fail", "pass" }));
+        Console.WriteLine(Result.LongestSuccessRun(new string[] { "fail", "fail" }));
+        Console.WriteLine(Result.LongestSuccessRun(new string[] { "pass", "pass", "pass" }));
+        Console.WriteLine("Result.LongestSuccessRun");
 
 
         Console.WriteLine(Result.GetLastItem([1, 2, 3]));
