@@ -1693,6 +1693,36 @@ class Result
         return re.Max();
     }
 
+    public static int MissingPage(int[] pages, int total)
+    {
+
+        Array.Sort(pages);
+        if (pages.Length < 1) return 1;
+
+        int count = 0;
+        for (int i = 0; i < pages.Length; i++)
+        {
+            if (++count != pages[i])
+            {
+                return count;
+            }
+
+        }
+        if (pages.Length < total) return pages.Length + 1;
+        return count;
+    }
+
+    public static int CountDs(string str)
+    {
+        return str.ToLower().Where(x => x.ToString() == "d").Count();
+    }
+
+    public static string RemoveFirstLast(string str)
+    {
+        if (str.Length <= 2) return str;
+        return str.Substring(1, str.Length - 2);
+    }
+
     public static int Main(string[] args)
     {
         /**
